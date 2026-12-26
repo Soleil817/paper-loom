@@ -1,17 +1,10 @@
----
-title: PaperLoom
-emoji: "\U0001F4DA"
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 3000
-pinned: false
-license: mit
----
-
 # PaperLoom · 科研文献证据引擎
 
 > 面向 AI4S 的科研文献智能体：把「读论文」变成「可溯源、可验证、可复用」的证据抽取与知识组织过程。
+
+- 代码仓库（Gitee）：https://gitee.com/S-817/paper-loom
+- 在线演示地址：部署完成后补充
+- 演示材料：`deliverables/`（作品演示文稿 PPTX/PDF、演示视频文稿）
 
 PaperLoom 是一个前后端解耦的全栈 Web 应用（FastAPI + Next.js）。上传 PDF 后，系统完成
 多模态解析 → 混合检索 → Agent 规划 → 带原文锚点的问答，并提供引用图谱、版本去重、
@@ -114,7 +107,7 @@ paperloom/
 │  ├─ scripts/
 │  │  ├─ make_sample_pdfs.py    # 生成赛题风格测试用例（双栏/表格/扫描件/版本）
 │  │  └─ smoke.py               # 离线冒烟：解析→检索→Agent→图谱→图表
-│  ├─ tests/                    # pytest：解析/检索/Guardrails/图谱/API 共 33 例
+│  ├─ tests/                    # pytest：解析/检索/Guardrails/图谱/可视化/API 共 54 例
 │  ├─ requirements.txt
 │  ├─ Dockerfile
 │  └─ .env.example
