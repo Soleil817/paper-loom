@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-26T10:38:09",
+  "mode": "live",
+  "llm_model": "deepseek-chat",
+  "embedding_mode": "hash",
+  "cases": [
+    {
+      "id": "ms_defects4j",
+      "question": "What mutation score does MTP report on Defects4J?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 4,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 10,
+      "latency_ms": 8525,
+      "keyword_hits": [
+        "0.81"
+      ],
+      "expected_keywords": [
+        "0.81"
+      ],
+      "answer": "MTP 在 Defects4J 上报告的 mutation score 为 **0.81** [S3][S4]。\n\n具体说明：\n\n- 在 Defects4J 的 12 个真实项目上，MTP 仅执行原始测试套件的 34% 即达到 mutation score 0.81 [S4]。\n- 同一结果在实验结果章节中亦被报告：MTP 在 34% 预算下于 Defects4J 上报告 mutation score 0.81，而 coverage-based baseline 为 0.69、random ordering 为 0.52 [S3]。\n\n需注意的原文不一致之处：Table 1 的题注称其报告的是「40% execution budget」下的结果，但表中各项目的 Budget 列分别为 34%、36%、31%、35%（Lang 0.83、Chart 0.79、Closure 0.81、Math 0.82）[S5][S10]。因此，0.81 这一总体数值来自正文对 34% 预算的描述 [S3][S4]，而表 1 中 Closure 的 0.81 是 31% 预算下的单项目数值 [S5][S10]；两者预算口径不同，原文未说明该差异的原因。"
+    },
+    {
+      "id": "budget_ratio",
+      "question": "What percentage of the original test suite does MTP execute?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 9,
+      "latency_ms": 4571,
+      "keyword_hits": [
+        "34%"
+      ],
+      "expected_keywords": [
+        "34%",
+        "34 %"
+      ],
+      "answer": "根据原文，MTP 执行原始测试套件的 **34%**（即约三分之一）[S1][S7]。结论部分同样表述为执行「one third of the suite」（套件的三分之一）[S2]。\n\n需注意，原文中关于预算的表述存在不一致：实验章节正文称在 40% 执行预算下评估 [S8]，但表 1 题注亦写为 40% 预算，而表中各项目的 Budget 列分别为 34%、36%、31%、35% [S8][S6]；结果章节与摘要则报告 34% 预算下的结果 [S1][S7]。因此，34% 这一数值在摘要、结果与结论中一致出现，但预算设定在原文内部并不完全自洽。"
+    },
+    {
+      "id": "apfd_gain",
+      "question": "How much does APFD improve over coverage-based baselines?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.667,
+      "unknown_citations": [],
+      "steps_done": 5,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 10,
+      "latency_ms": 11814,
+      "keyword_hits": [
+        "17.4"
+      ],
+      "expected_keywords": [
+        "17.4"
+      ],
+      "answer": "根据现有原文，MTP 相对基于覆盖率的基线（coverage-based baselines）在 APFD 上的提升如下：\n\n- 平均提升为 17.4% [S3][S4]。\n- 在最大的项目上提升为 23.1% [S4]。\n\n原文同时指出，消融实验显示移除代价项（cost term）会使 APFD 下降 6.2%，说明执行时间必须被显式建模 [S4]。\n\n需要说明的是，原文未给出各基线方法的逐项 APFD 数值，也未说明 17.4% 与 23.1% 是相对提升还是绝对百分点提升，因此无法从现有原文进一步确定该提升的计算口径。"
+    },
+    {
+      "id": "mutation_tool",
+      "question": "Which tool is used to generate mutants in the method section?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 3447,
+      "keyword_hits": [
+        "PIT"
+      ],
+      "expected_keywords": [
+        "PIT"
+      ],
+      "answer": "方法部分使用 PIT 工具生成变异体 [S1]。原文表述为：“For each impacted class, we generate mutants with the PIT tool and compute the mutation score of every test case.” [S1]"
+    },
+    {
+      "id": "three_stages",
+      "question": "What are the three stages of the MTP approach?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 4,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 11,
+      "latency_ms": 5948,
+      "keyword_hits": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "expected_keywords": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "answer": "MTP 方法包含三个阶段：变更影响分析（change-impact analysis）、变异感知评分（mutation-aware scoring）与预算化调度（budgeted scheduling）[S4]。\n\n具体而言，给定一次提交后，首先通过静态调用图可达性计算受影响的类集合（impacted classes）[S4]；随后对每个受影响的类使用 PIT 工具生成变异体（mutants），并计算每个测试用例的变异分数（mutation score）[S4]；最后进入预算化调度阶段，调度器在时间预算耗尽前贪心地选择测试，之后按原始顺序追加剩余测试套件以保持完整性[S2]。"
+    },
+    {
+      "id": "table_to_tikz",
+      "question": "Convert the table in this paper to TikZ.",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 5,
+      "steps_error": 0,
+      "artifacts": [
+        "tikz"
+      ],
+      "sources": 10,
+      "latency_ms": 6277,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "**基于结构化工具结果回答**（将论文表格转换为 Mermaid / TikZ）\n\n以下结论由论文数据直接计算得出，可回溯到右侧产物面板中的图谱与统计结果：\n\n> 已生成可视化产物：tikz（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "version_diff",
+      "question": "Are these submissions the same paper? What changed between versions?",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 7,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 3,
+      "latency_ms": 3937,
+      "keyword_hits": [
+        "future work"
+      ],
+      "expected_keywords": [
+        "future work",
+        "reference",
+        "version"
+      ],
+      "answer": "**基于结构化工具结果回答**（语义去重：识别同源版本并生成差异摘要）\n\n以下结论由论文数据直接计算得出，可回溯到右侧产物面板中的图谱与统计结果：\n\n**Agent 结构化洞察**\n- 扫描 3 篇，识别 2 个同源副本。\n- 主版本《Mutation-Guided Test Prioritization for Evolving …》存在 2 个同源副本。\n- 与《Mutation-Guided Test Prioritization for…》的差异：参考文献 -3 条；缺失章节：7 Future Work、6 Conclusion"
+    },
+    {
+      "id": "future_work",
+      "question": "Extract and deduplicate the future work statements in these papers.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 5,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 12,
+      "latency_ms": 8559,
+      "keyword_hits": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "expected_keywords": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "answer": "**基于结构化工具结果回答**（语义去重：识别同源版本并生成差异摘要、抽取并聚类 Future Work / 局限性）\n\n以下结论由论文数据直接计算得出，可回溯到右侧产物面板中的图谱与统计结果：\n\n**Agent 结构化洞察**\n- 共提炼 3 条，聚类为 3 个研究方向。\n- [p.1] 将 MTP 扩展到使用 mutmut 的 Python 项目。\n- [p.1] 评估 ranking model 的 cross-language transfer。\n- [p.1] 研究 flaky-test-aware scheduling，将 flaky test 的识别与调度策略结合以优化测试执行。\n- 扫描 3 篇，识别 2 个同源副本。\n- 主版本《Mutation-Guided Test Prioritization for Evolving …》存在 2 个同源副本。"
+    },
+    {
+      "id": "graph_bridge",
+      "question": "Build the citation graph and tell me which reference is the bridge paper.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [
+        "graph"
+      ],
+      "sources": 8,
+      "latency_ms": 4923,
+      "keyword_hits": [
+        "pagerank"
+      ],
+      "expected_keywords": [
+        "citation",
+        "pagerank",
+        "betweenness",
+        "reference",
+        "bridge"
+      ],
+      "answer": "**基于结构化工具结果回答**（构建局域引用图谱并计算 PageRank / 共被引）\n\n以下结论由论文数据直接计算得出，可回溯到右侧产物面板中的图谱与统计结果：\n\n**Agent 结构化洞察**\n- 本次图谱覆盖 3 篇种子论文、9 篇参考文献，共 31 条引用关系。\n- PageRank 最高的种子文献：《Mutation-Guided Test Prioritization for Evolving Java Proje…》（0.0864，角色：核心论文）。\n- 共被引次数最多的基石文献：《Prioritizing Test Cases for Regression …》(被引 3 次)；《Defects4J: A Database of Existing Faults》(被引 3 次)；《PIT: A Practical Mutation Testing Tool …》(被引 3 次)，可作为领域必读入口。\n- 种子论文间检测到 2 组共被引关系（图中紫色点线），代表它们引用了共同的基石文献，是研究交集的直接信号。\n\n> 已生成可视化产物：graph（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "refusal_unknown",
+      "question": "What is the stock price of Example University in 2026?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 0,
+      "latency_ms": 3236,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "avg_coverage": 0.8667,
+    "avg_latency_ms": 6124
+  }
+}
