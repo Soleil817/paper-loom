@@ -1,20 +1,19 @@
 # syntax=docker/dockerfile:1
-# PaperLoom 单容器部署（Zeabur / 任意 Docker 平台）
-# 后端 FastAPI(:8000) + 前端 Next.js standalone(:3000)，前端同源 /api 代理到 127.0.0.1:8000。
-# 构建期自动预解析 pdf/ 目录并写入 /app/data，容器启动即可直接演示，无需挂载卷。
+# PaperLoom 单容器部署：后端(Python/FastAPI:8000) + 前端(Next.js standalone:3000)
+# 适配 HuggingFace Spaces（Docker SDK，app_port=3000）。
+# 前端走同源 /api 代理到同容器内 127.0.0.1:8000，无 CORS / 无隧道拦截。
 
-# ---------- 阶段 1：构建前端 ----------
+# ---------- 阶段 1：构建前端（Linux 原生构建，避免 Windows 产物不兼容） ----------
 FROM node:20-alpine AS frontend
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 ENV NEXT_PUBLIC_API_BASE="" \
-    BACKEND_URL=http://127.0.0.1:8000 \
     NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-# ---------- 阶段 2：运行时（Python + Node + 中文字体 + OCR） ----------
+# ---------- 阶段 2：运行时（Python + Node + 中文字体） ----------
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -35,6 +34,7 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
 COPY backend/scripts ./scripts
+# OCR 语言包（PyMuPDF 内置 tesseract 绑定读取，路径须为 ASCII）
 COPY backend/.tessdata ./.tessdata
 
 # 前端 standalone 产物
@@ -42,8 +42,10 @@ COPY --from=frontend /app/frontend/.next/standalone ./frontend
 COPY --from=frontend /app/frontend/.next/static ./frontend/.next/static
 COPY --from=frontend /app/frontend/public ./frontend/public
 
-# 预置用例 PDF（启动脚本/构建期解析为证据库）
+# 烤入已解析数据 + 源 PDF（评审期间开箱即用、不丢失）
+COPY backend/data ./data
 COPY pdf ./pdf
+
 COPY start.sh ./start.sh
 RUN chmod +x start.sh
 
@@ -56,8 +58,5 @@ ENV DATA_DIR=/app/data \
     EMBEDDING_MODE=hash \
     PORT=3000 \
     HOSTNAME=0.0.0.0
-
-# 构建期预解析 pdf/（纯规则解析，不调用大模型；失败不阻塞构建，容器启动时脚本会补做）
-RUN ./start.sh --ingest || true
 
 CMD ["./start.sh"]
